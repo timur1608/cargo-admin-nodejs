@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>ЛК администратора — распределение грузов</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Автокомпания · Админ · Рейсы и грузы</div>
+    <div class="status" id="status"></div>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Рейсы</h2>
+        <button id="btnNewTrip" class="btn primary">+ Добавить рейс</button>
+      </div>
+
+      <div id="tripsList" class="list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Детали рейса</h2>
+        <div class="right">
+          <button id="btnDeleteTrip" class="btn danger" disabled>Удалить рейс</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid2">
+          <div>
+            <label>ID рейса</label>
+            <input id="tripId" type="text" disabled />
+          </div>
+          <div>
+            <label>Пункт назначения</label>
+            <select id="tripDestination"></select>
+          </div>
+          <div class="span2">
+            <label>Автомобиль</label>
+            <select id="tripVehicle"></select>
+            <div class="hint" id="tripCapacityHint"></div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btnSaveTrip" class="btn primary" disabled>Сохранить</button>
+          <button id="btnCancelTrip" class="btn" disabled>Отмена</button>
+        </div>
+      </div>
+
+      <div class="panel-head">
+        <h2>Грузы рейса</h2>
+        <div class="right">
+          <div class="pill" id="loadPill">—</div>
+          <button id="btnNewCargo" class="btn primary" disabled>+ Добавить груз</button>
+        </div>
+      </div>
+
+      <div id="cargosWrap" class="card">
+        <div id="cargosEmpty" class="empty">Выберите рейс слева</div>
+        <table class="table" id="cargosTable" hidden>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Наименование</th>
+              <th>Размер (яч.)</th>
+              <th>Перенос</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cargosBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlgTrip">
+    <form method="dialog" class="dialog">
+      <h3 id="dlgTripTitle">Новый рейс</h3>
+      <label>Пункт назначения</label>
+      <select id="dlgTripDestination"></select>
+
+      <label>Автомобиль</label>
+      <select id="dlgTripVehicle"></select>
+
+      <menu class="dialog-actions">
+        <button class="btn" value="cancel">Отмена</button>
+        <button class="btn primary" id="dlgTripOk" value="ok">Создать</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <dialog id="dlgCargo">
+    <form method="dialog" class="dialog">
+      <h3 id="dlgCargoTitle">Новый груз</h3>
+
+      <label>Наименование</label>
+      <input id="dlgCargoName" type="text" placeholder="Напр. Палеты с комплектующими" />
+
+      <label>Размер (ячейки)</label>
+      <input id="dlgCargoSize" type="number" min="1" step="1" value="1" />
+
+      <menu class="dialog-actions">
+        <button class="btn" value="cancel">Отмена</button>
+        <button class="btn primary" id="dlgCargoOk" value="ok">Сохранить</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

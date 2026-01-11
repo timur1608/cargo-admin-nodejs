@@ -1,0 +1,141 @@
+:root {
+  --bg: #0b1020;
+  --panel: #121a33;
+  --card: #0f1730;
+  --text: #e9eeff;
+  --muted: #b7c2ffcc;
+  --line: #2a3766;
+  --btn: #1b2750;
+  --primary: #2d7dff;
+  --danger: #ff4d4d;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border-bottom: 1px solid var(--line);
+  background: rgba(18, 26, 51, 0.7); backdrop-filter: blur(8px);
+  position: sticky; top: 0;
+}
+.brand { font-weight: 650; }
+.status { color: var(--muted); font-size: 14px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 14px;
+  padding: 14px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  min-height: calc(100vh - 90px);
+}
+
+.panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 10px;
+}
+.panel-head h2 { font-size: 16px; margin: 0; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.list { display: flex; flex-direction: column; gap: 10px; }
+
+.trip {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  background: rgba(15, 23, 48, 0.65);
+  cursor: pointer;
+}
+.trip:hover { border-color: #3b4aa0; }
+.trip.active { outline: 2px solid var(--primary); border-color: transparent; }
+.trip .row { display: flex; justify-content: space-between; gap: 10px; }
+.trip .id { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 12px; color: var(--muted); }
+.trip .title { font-weight: 600; }
+.trip .sub { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+
+.btn {
+  background: var(--btn);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 8px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.btn:hover { border-color: #3b4aa0; }
+.btn.primary { background: rgba(45, 125, 255, 0.25); border-color: rgba(45, 125, 255, 0.65); }
+.btn.danger { background: rgba(255, 77, 77, 0.18); border-color: rgba(255, 77, 77, 0.65); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+label { display: block; margin: 10px 0 6px; color: var(--muted); font-size: 13px; }
+input, select {
+  width: 100%;
+  background: rgba(11, 16, 32, 0.55);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 9px 10px;
+  border-radius: 10px;
+  outline: none;
+}
+input:disabled { opacity: 0.7; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.span2 { grid-column: 1 / -1; }
+.actions { display: flex; gap: 10px; margin-top: 12px; }
+.hint { margin-top: 6px; color: var(--muted); font-size: 12px; }
+
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.empty { color: var(--muted); padding: 14px; }
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { border-bottom: 1px solid var(--line); padding: 10px 8px; }
+.table th { text-align: left; color: var(--muted); font-size: 13px; font-weight: 600; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 12px; color: var(--muted); }
+
+dialog {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel);
+  color: var(--text);
+  padding: 0;
+  width: min(520px, 92vw);
+}
+.dialog { padding: 14px; }
+.dialog h3 { margin: 0 0 12px; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; padding: 0; }
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  max-width: min(520px, 92vw);
+  background: rgba(18, 26, 51, 0.92);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+}
+.toast .t { font-weight: 650; margin-bottom: 4px; }
+.toast .m { color: var(--muted); }
